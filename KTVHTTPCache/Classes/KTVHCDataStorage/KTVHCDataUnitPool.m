@@ -172,8 +172,7 @@
     [self lock];
     BOOL needArchive = NO;
     long long currentLength = 0;
-    NSArray<KTVHCDataUnit *> *units = [self.unitQueue allUnits];
-    [units sortedArrayUsingComparator:^NSComparisonResult(KTVHCDataUnit *obj1, KTVHCDataUnit *obj2) {
+    NSArray<KTVHCDataUnit *> *units = [[self.unitQueue allUnits] sortedArrayUsingComparator:^NSComparisonResult(KTVHCDataUnit *obj1, KTVHCDataUnit *obj2) {
         NSComparisonResult result = NSOrderedDescending;
         [obj1 lock];
         [obj2 lock];

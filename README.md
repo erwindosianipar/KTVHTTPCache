@@ -28,7 +28,7 @@ Player → Proxy Server (localhost) → Network / Disk Cache
 - Preloading API with progress callbacks
 - Thread-safe; multiple concurrent requests supported
 - Detailed logging and error tracking
-- Cache size management with LRU eviction
+- Cache size management — evicts oldest cached data first when the size limit is reached
 - No player dependency — works with AVPlayer, FFmpeg-based players, etc.
 
 

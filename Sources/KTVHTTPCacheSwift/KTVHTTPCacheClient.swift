@@ -3,10 +3,11 @@ import Observation
 import KTVHTTPCache
 
 /// Observable wrapper around KTVHTTPCache for use in SwiftUI apps.
+@MainActor
 @Observable
 public final class KTVHTTPCacheClient {
 
-    nonisolated(unsafe) public static let shared = KTVHTTPCacheClient()
+    public static let shared = KTVHTTPCacheClient()
 
     public private(set) var isRunning: Bool = false
     public private(set) var totalCacheSize: Int64 = 0
@@ -19,14 +20,12 @@ public final class KTVHTTPCacheClient {
     // MARK: - Proxy
 
     /// Starts the local HTTP proxy server.
-    @MainActor
     public func start() throws {
         try KTVHTTPCache.proxyStart()
         isRunning = KTVHTTPCache.proxyIsRunning()
     }
 
     /// Stops the local HTTP proxy server.
-    @MainActor
     public func stop() {
         KTVHTTPCache.proxyStop()
         isRunning = false
@@ -70,21 +69,18 @@ public final class KTVHTTPCacheClient {
     }
 
     /// Deletes the cached data for a specific URL.
-    @MainActor
     public func deleteCache(for url: URL) {
         KTVHTTPCache.cacheDelete(with: url)
         totalCacheSize = KTVHTTPCache.cacheTotalCacheLength()
     }
 
     /// Deletes all cached data.
-    @MainActor
     public func deleteAllCaches() {
         KTVHTTPCache.cacheDeleteAllCaches()
         totalCacheSize = 0
     }
 
     /// Refreshes the published `totalCacheSize` value.
-    @MainActor
     public func refreshCacheSize() {
         totalCacheSize = KTVHTTPCache.cacheTotalCacheLength()
     }
@@ -132,7 +128,7 @@ public final class KTVHTTPCacheClient {
     public func precache(urls: [URL]) async {
         await withTaskGroup(of: Void.self) { group in
             for url in urls {
-                group.addTask {
+                group.addTask { @MainActor in
                     for await _ in self.precache(url: url) {}
                 }
             }
