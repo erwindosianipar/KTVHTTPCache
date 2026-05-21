@@ -7,7 +7,11 @@
 //
 
 #import <Foundation/Foundation.h>
+#if __has_include(<KTVHTTPCache/KTVHCRange.h>)
 #import <KTVHTTPCache/KTVHCRange.h>
+#else
+#import "../KTVHCCommon/KTVHCRange.h"
+#endif
 
 @interface KTVHCDataRequest : NSObject
 
